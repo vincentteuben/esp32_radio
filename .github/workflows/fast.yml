@@ -27,8 +27,3 @@ jobs:
           override: false
       - run: python -m pip install platformio==6.1.19
       - run: pio run -e rf_s3 -t rf_build
-      - uses: actions/upload-artifact@v4
-        with:
-          name: bankoe-rf-elf
-          path: firmware/target/xtensa-esp32s3-none-elf/release/bankoe-rf
-          if-no-files-found: error
