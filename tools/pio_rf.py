@@ -16,12 +16,12 @@ def run(argv, cwd=ROOT, **kwargs):
     subprocess.run(list(map(str, argv)), cwd=cwd, check=True, **kwargs)
 
 
-def build(*args):
+def build(target=None, source=None, env=None):
     run(["cargo", "+esp", "build", "--release", "--locked"], FIRMWARE)
     run([sys.executable, ROOT / "tools/audit.py", ELF])
 
 
-def upload(*args):
+def upload(target, source, env):
     port = os.environ.get("BANKOE_PORT") or env.subst("$UPLOAD_PORT")
     if not port:
         raise RuntimeError("Set BANKOE_PORT=/dev/ttyACM... or use --upload-port.")
@@ -30,7 +30,7 @@ def upload(*args):
          "--flash-size", "4mb", "--flash-mode", "dio", "--flash-freq", "40mhz", ELF])
 
 
-def contact(*args):
+def contact(target, source, env):
     a = os.environ.get("BANKOE_PORT_A")
     b = os.environ.get("BANKOE_PORT_B")
     if not a or not b or os.environ.get("BANKOE_SHIELDED") != "1":
