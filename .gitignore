@@ -1,2 +1,4 @@
 .pio/
 .vscode/
+firmware/target/
+__pycache__/
